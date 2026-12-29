@@ -7,22 +7,19 @@ A C++17 console application for managing teams, schedules, match results and lea
 
 | No. | Action | No. | Action |
 | --- | --- | --- | --- |
-| 1 | Add team | 11 | Standings |
-| 2 | Delete team | 12 | Statistics |
-| 3 | Rename team and coach | 13 | Save CSV |
-| 4 | Search team by ID | 14 | Reschedule match |
-| 5 | Display teams | 15 | Search match by ID |
-| 6 | Add match | 16 | Team schedule |
-| 7 | Delete match | 17 | Top-scoring team |
-| 8 | Update match result | 18 | Check schedule conflict |
-| 9 | Search matches by date | 19 | Errors and conflicts |
-| 10 | Display schedule | 0 | Save and exit |
+| 1 | Add team | 8 | Team schedule |
+| 2 | Search team by ID | 9 | Matches by date |
+| 3 | Display teams | 10 | Standings |
+| 4 | Add match | 11 | Top-scoring team |
+| 5 | Search match by ID | 12 | Check schedule conflict |
+| 6 | Update match result | 13 | Errors and conflicts |
+| 7 | Display all matches | 0 | Save and exit |
 
 ## Data structures and algorithms
 
 | Operation | Method | Time |
 | --- | --- | --- |
-| Add, find, delete team | BST | O(h) |
+| Add, find team | Binary search tree (BST) | O(h) |
 | List teams | In-order traversal | O(T) |
 | Find match by ID or date, team schedule | Linear search | O(M) |
 | Check schedule conflict | Linear search | O(M) |
@@ -56,16 +53,15 @@ g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o football
 - `teams.csv`: 8 teams.
 - `matches.csv`: 28 matches, 12 played, 16 pending.
 - Fictional scores; `-1,-1` means pending.
-- Dates use YYYY-MM-DD; team names cannot contain commas.
+- Dates use `YYYY-MM-DD`; team and coach names cannot contain commas.
 
-Select 11 (standings), 12 (statistics), 9 then 2026-12-01 (four matches), and 0 (save and exit).
-Expected starting totals: 8 teams, 28 matches, 12 played, 16 pending, 30 goals and 3 draws.
+Quick test: select `10` (standings), `8` then `1` (Barcelona's schedule), `9` then `2026-12-01` (four matches), `11` (Valencia, 7 goals), `12` then `1` and `2026-12-01` (schedule conflict), and `0` (save and exit).
 
 ## Data safety and limitations
 
-The program refuses to start if either CSV is missing or contains invalid rows, avoiding accidental overwrites after a failed load. Save with option 13 or 0; make a backup before testing edits. A team with associated matches cannot be deleted. Saving two files is not transactional.
+The program refuses to start if either CSV is missing or contains invalid rows, avoiding accidental overwrites after a failed load. Changes are saved to CSV on exit (`0`); make a backup before testing edits. Saving two files is not transactional.
 
-The BST is not self-balancing (worst case O(T)); a sorted CSV can produce a skewed tree. Additional fixtures are not restricted to a single round robin.
+The BST is not self-balancing (worst case O(T)); a sorted CSV can produce a skewed tree. Teams are saved in pre-order so reloading preserves the tree shape. The league holds up to 100 teams.
 
 ## Version 1.1
 
