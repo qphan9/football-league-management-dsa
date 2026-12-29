@@ -5,21 +5,31 @@ A C++17 console application for managing teams, schedules, match results and lea
 
 ## Features
 
-- Add, delete, rename and search teams by ID.
-- Add, delete, reschedule and search matches by date.
-- Update or reset scores; calculate standings and league statistics.
-- Save and reload teams and matches from CSV.
+| No. | Action | No. | Action |
+| --- | --- | --- | --- |
+| 1 | Add team | 11 | Standings |
+| 2 | Delete team | 12 | Statistics |
+| 3 | Rename team and coach | 13 | Save CSV |
+| 4 | Search team by ID | 14 | Reschedule match |
+| 5 | Display teams | 15 | Search match by ID |
+| 6 | Add match | 16 | Team schedule |
+| 7 | Delete match | 17 | Top-scoring team |
+| 8 | Update match result | 18 | Check schedule conflict |
+| 9 | Search matches by date | 19 | Errors and conflicts |
+| 10 | Display schedule | 0 | Save and exit |
 
 ## Data structures and algorithms
 
-| Component | Application | Time complexity |
+| Operation | Method | Time |
 | --- | --- | --- |
-| Binary search tree | Team management by ID | O(h) search/insert/delete |
-| In-order traversal | List teams by ID | O(T) |
-| Singly linked list | Matches ordered by date and ID | O(M + h) insert, O(M) delete |
-| Linear search | Find matches by ID or date | O(M) |
-| Merge sort | Rank teams | O(T log T) |
-| Standings calculation | Recalculate from played matches | O(MT + M + T), before sorting |
+| Add, find, delete team | BST | O(h) |
+| List teams | In-order traversal | O(T) |
+| Find match by ID or date, team schedule | Linear search | O(M) |
+| Check schedule conflict | Linear search | O(M) |
+| Add match | Validation and ordered insertion | O(M + h) |
+| Calculate standings | BST traversal and binary search | O(T + M log T), before sorting |
+| Sort standings | Merge sort | O(T log T), O(T) extra space |
+| Top-scoring team | Linear maximum | O(T) |
 
 T = teams, M = matches, h = BST height. BST and linked list are implemented manually, as is merge sort. Rank by points, goal difference, goals scored, then ascending team ID. Win = 3, draw = 1, loss = 0.
 
@@ -44,7 +54,7 @@ g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o football
 ## Test data
 
 - `teams.csv`: 8 teams.
-- `matches.csv`: 28 fixtures, 12 completed and 16 pending.
+- `matches.csv`: 28 matches, 12 played, 16 pending.
 - Fictional scores; `-1,-1` means pending.
 - Dates use YYYY-MM-DD; team names cannot contain commas.
 
@@ -60,3 +70,7 @@ The BST is not self-balancing (worst case O(T)); a sorted CSV can produce a skew
 ## Version 1.1
 
 Readable formatting, DSA comments, improved CSV load validation and clearer documentation. Core algorithms and sample data are unchanged.
+
+## Version 1.2
+
+Added the coach field, schedule conflict detection, team schedule, top-scoring team, match search by ID and the error list.
