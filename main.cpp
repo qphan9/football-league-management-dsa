@@ -71,6 +71,14 @@ class TeamTree {
         walk(n->right, v);
     }
 
+    // Pre-order traversal preserves BST shape when saving to CSV.
+    static void walkPre(Node* n, vector<Team>& v) {
+        if (!n) return;
+        v.push_back(n->t);
+        walkPre(n->left, v);
+        walkPre(n->right, v);
+    }
+
     static void clear(Node* n) {
         if (!n) return;
         clear(n->left);
@@ -108,6 +116,12 @@ public:
     vector<Team> all() {
         vector<Team> v;
         walk(root, v);
+        return v;
+    }
+
+    vector<Team> preOrder() {
+        vector<Team> v;
+        walkPre(root, v);
         return v;
     }
 };
@@ -294,7 +308,7 @@ bool save(TeamTree& t, MatchList& ms) {
     if (!a || !b) return false;
     a << "id,name\n";
     b << "id,home,away,date,home_goals,away_goals\n";
-    for (auto x : t.all()) a << x.id << ',' << x.name << '\n';
+    for (auto x : t.preOrder()) a << x.id << ',' << x.name << '\n';
     for (auto x : ms.all())
         b << x.id << ',' << x.homeTeamID << ',' << x.awayTeamID << ','
           << x.date << ',' << x.homeGoals << ',' << x.awayGoals << '\n';
